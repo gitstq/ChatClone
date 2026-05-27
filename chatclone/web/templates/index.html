@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatClone - AI聊天分身训练引擎</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">🧬 ChatClone</h1>
+                <p class="subtitle">AI聊天分身训练引擎</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-page="home" onclick="showPage('home')">
+                    <span>🏠</span> 首页
+                </button>
+                <button class="nav-btn" data-page="create" onclick="showPage('create')">
+                    <span>✨</span> 创建分身
+                </button>
+                <button class="nav-btn" data-page="settings" onclick="showPage('settings')">
+                    <span>⚙️</span> 模型配置
+                </button>
+            </nav>
+
+            <div class="persona-list" id="personaList">
+                <h3>📋 我的分身</h3>
+                <div id="personaItems"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>v1.0.0 · MIT License</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <div class="page active" id="page-home">
+                <div class="hero">
+                    <h2>🧬 ChatClone</h2>
+                    <p class="hero-desc">轻量级AI聊天分身训练引擎</p>
+                    <p class="hero-sub">上传聊天记录，训练你的AI数字分身，零GPU依赖，全程本地运行</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" onclick="showPage('create')">
+                            🚀 开始创建
+                        </button>
+                        <button class="btn btn-secondary btn-lg" onclick="showPage('settings')">
+                            ⚙️ 配置模型
+                        </button>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>多平台支持</h3>
+                        <p>支持微信、Telegram、WhatsApp、通用JSON/CSV/TXT等多种聊天数据格式</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>隐私优先</h3>
+                        <p>全程本地运行，数据不离开你的电脑，不依赖任何云服务</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>零GPU依赖</h3>
+                        <p>基于提示词工程+风格分析方案，普通电脑即可运行</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>风格分析</h3>
+                        <p>智能分析聊天风格特征：语气、用词习惯、表情使用、活跃时段等</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3>多模型兼容</h3>
+                        <p>支持OpenAI、Claude、Gemini等所有OpenAI兼容API</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🖥️</div>
+                        <h3>内置Web UI</h3>
+                        <p>开箱即用的Web界面，创建、训练、对话一站式完成</p>
+                    </div>
+                </div>
+
+                <div class="quick-start">
+                    <h3>🚀 快速开始</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-num">1</div>
+                            <div class="step-content">
+                                <h4>配置模型</h4>
+                                <p>在设置页面配置你的LLM API（支持OpenAI、Claude等）</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-content">
+                                <h4>上传数据</h4>
+                                <p>上传你的聊天记录文件（支持微信、Telegram等多种格式）</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-content">
+                                <h4>训练分身</h4>
+                                <p>系统自动分析聊天风格，生成个性化AI分身</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">4</div>
+                            <div class="step-content">
+                                <h4>开始对话</h4>
+                                <p>与你的AI分身聊天，体验"另一个你"的对话风格</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Persona Page -->
+            <div class="page" id="page-create">
+                <div class="page-header">
+                    <h2>✨ 创建新的AI分身</h2>
+                    <p>上传聊天记录，让AI学习你的对话风格</p>
+                </div>
+
+                <div class="create-form">
+                    <div class="form-group">
+                        <label for="personaName">🏷️ 分身名称</label>
+                        <input type="text" id="personaName" placeholder="给你的AI分身起个名字" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="personaDesc">📝 描述（可选）</label>
+                        <input type="text" id="personaDesc" placeholder="简要描述这个分身" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="targetSender">🎯 模拟对象（可选）</label>
+                        <input type="text" id="targetSender" placeholder="留空则自动选择最活跃的发送者" />
+                        <p class="form-hint">指定要模拟的聊天对象名称，留空将自动选择消息最多的发送者</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chatFile">📂 聊天记录文件</label>
+                        <div class="file-upload" id="fileUpload">
+                            <input type="file" id="chatFile" accept=".txt,.json,.csv" />
+                            <div class="file-upload-text" id="fileUploadText">
+                                <p>📁 点击或拖拽上传文件</p>
+                                <p>支持 .txt / .json / .csv 格式</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="supported-formats">
+                        <h4>📋 支持的格式</h4>
+                        <div class="format-list">
+                            <div class="format-item">
+                                <strong>微信导出</strong>
+                                <span>.txt - 微信桌面端导出的聊天记录</span>
+                            </div>
+                            <div class="format-item">
+                                <strong>Telegram导出</strong>
+                                <span>.json - Telegram Desktop导出的result.json</span>
+                            </div>
+                            <div class="format-item">
+                                <strong>WhatsApp导出</strong>
+                                <span>.txt - WhatsApp导出的聊天记录</span>
+                            </div>
+                            <div class="format-item">
+                                <strong>通用JSON</strong>
+                                <span>[{"sender":"Name","content":"Hello","timestamp":"..."}]</span>
+                            </div>
+                            <div class="format-item">
+                                <strong>通用CSV</strong>
+                                <span>包含 sender, content, timestamp 列</span>
+                            </div>
+                            <div class="format-item">
+                                <strong>通用TXT</strong>
+                                <span>"名称: 消息" 或 "名称 - 消息" 格式</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg" id="createBtn" onclick="createPersona()">
+                        🚀 创建分身
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Page -->
+            <div class="page" id="page-chat">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-header-left">
+                            <button class="btn btn-icon" onclick="showPage('home')">←</button>
+                            <div>
+                                <h3 id="chatPersonaName">分身名称</h3>
+                                <p id="chatPersonaInfo" class="text-muted">加载中...</p>
+                            </div>
+                        </div>
+                        <div class="chat-header-right">
+                            <button class="btn btn-sm" onclick="showPersonaDetail()">📊 分析</button>
+                            <button class="btn btn-sm btn-danger" onclick="clearChatHistory()">🗑️ 清空</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-welcome">
+                            <p>👋 开始与你的AI分身对话吧！</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <div class="chat-input-wrapper">
+                            <textarea id="chatInput" placeholder="输入消息..." rows="1"
+                                      onkeydown="handleChatKeydown(event)"></textarea>
+                            <button class="btn btn-primary btn-send" onclick="sendMessage()">
+                                发送
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Persona Detail Page -->
+            <div class="page" id="page-detail">
+                <div class="page-header">
+                    <button class="btn btn-icon" onclick="goBackToChat()">← 返回</button>
+                    <h2>📊 风格分析报告</h2>
+                </div>
+                <div id="personaDetail" class="detail-content"></div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="page-settings">
+                <div class="page-header">
+                    <h2>⚙️ 模型配置</h2>
+                    <p>配置LLM API连接参数</p>
+                </div>
+
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label for="apiKey">🔑 API Key</label>
+                        <input type="password" id="apiKey" placeholder="sk-..." />
+                        <p class="form-hint">你的API密钥，将安全存储在本地</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="baseUrl">🌐 API Base URL</label>
+                        <input type="text" id="baseUrl" placeholder="https://api.openai.com/v1" />
+                        <p class="form-hint">支持所有OpenAI兼容的API端点（OpenAI、Claude代理、本地LLM等）</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modelName">🤖 模型名称</label>
+                        <input type="text" id="modelName" placeholder="gpt-3.5-turbo" />
+                        <p class="form-hint">例如: gpt-3.5-turbo, gpt-4, claude-3-sonnet, deepseek-chat 等</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="temperature">🌡️ Temperature</label>
+                            <input type="number" id="temperature" step="0.1" min="0" max="2" placeholder="0.8" />
+                            <p class="form-hint">越高越有创意 (0-2)</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="maxTokens">📏 Max Tokens</label>
+                            <input type="number" id="maxTokens" min="64" max="8192" placeholder="1024" />
+                            <p class="form-hint">最大回复长度</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn btn-secondary" onclick="testConnection()">
+                            🔌 测试连接
+                        </button>
+                        <button class="btn btn-primary" onclick="saveConfig()">
+                            💾 保存配置
+                        </button>
+                    </div>
+
+                    <div id="testResult" class="test-result" style="display:none;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

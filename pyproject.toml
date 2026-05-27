@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "chatclone"
+version = "1.0.0"
+description = "🧬 ChatClone - Lightweight AI Chat Persona Training Engine | 轻量级AI聊天分身训练引擎"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "gitstq", email = "gitstq@users.noreply.github.com"},
+]
+keywords = ["ai", "chat", "persona", "clone", "llm", "chatbot", "digital-twin"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Artificial Intelligence",
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+web = ["flask>=2.3"]
+dev = ["pytest>=7.0", "flake8>=6.0"]
+all = ["chatclone[web,dev]"]
+
+[project.scripts]
+chatclone = "chatclone.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["chatclone*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
